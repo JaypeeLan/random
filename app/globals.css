@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: #ffffff;
+  color: var(--foreground);
+  font-family: lexend, sans-serif;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.tab-btn {
+  @apply relative overflow-hidden transition-all duration-300;
+
+  background: rgba(29, 29, 29, 0.1);
+}
+.tab-btn.active {
+  background: rgba(29, 29, 29, 1);
+}
+
+.tab-btn::before {
+  content: "";
+  @apply absolute inset-0 pointer-events-none;
+  box-shadow: 0px 0px 33px 0px rgba(242, 242, 242, 0.5) inset,
+    -3px -4.5px 1.5px -3px rgba(179, 179, 179, 1) inset,
+    3px 4.5px 1.5px -3px rgba(179, 179, 179, 0.2) inset,
+    4.5px 4.5px 1.5px -5.25px rgba(255, 255, 255, 0.5) inset,
+    -4.5px -4.5px 1.5px -5.25px rgba(255, 255, 255, 0.5) inset;
+}
+
+.tab-btn:hover::after {
+  content: "";
+  @apply absolute inset-0 pointer-events-none opacity-0 transition-opacity duration-300;
+  background: rgba(0, 0, 0, 0.4);
+}
+.tab-btn:hover::after {
+  opacity: 1;
+}
+
+.tab-btn {
+  border-width: 1px 0 0 1px;
+  border-style: solid;
+  /* border-image-source: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.4) 0%,
+    rgba(0, 0, 0, 0) 30%
+  ); */
+  border-image-slice: 1;
+}
